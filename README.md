@@ -32,7 +32,7 @@ The project is `cute-dragons-x`. A push to `main` updates the site, and other br
 
 ## Search engines
 
-Each dragon and each place has its own page, title, description, sharing picture and structured data. `sitemap-index.xml`, `robots.txt`, `news.xml` and `llms.txt` are made by the build. The address of the site is in `astro.config.mjs`; `SITE_URL` wins over it.
+Each dragon and each place has its own page, title, description, sharing picture and structured data. `sitemap-index.xml`, `robots.txt`, `news.xml` and `llms.txt` are made by the build. The address of the site is in `astro.config.mjs`; `SITE_URL` wins over it. An AI agent that asks for Markdown (`Accept: text/markdown`) gets `llms.txt` at `/` (`middleware.ts`) and a short Markdown 404 anywhere else (`api/agent-404.js`); browsers and real pages are untouched.
 
 ## Rules
 
