@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
 
 > ${SITE.description}
 
-Not for sale yet. Made by a grown-up and a 6-year-old with Claude; published by ${SITE.maker}.
+Not for sale yet. Made by a grown-up and a 6-year-old with AI agents; published by ${SITE.maker}.
 
 ## Pages
 
