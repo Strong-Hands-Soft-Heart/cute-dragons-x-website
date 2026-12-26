@@ -1,0 +1,21 @@
+---
+/** The name in toy letters. `as="h1"` on the front page. */
+interface Props { as?: 'h1' | 'p' | 'span' }
+const { as: Tag = 'p' } = Astro.props;
+const paint = ['#ff3d9e', '#ffe11f', '#1fc3ff', '#a6ee2d', '#ff7b1c', '#c07bff', '#3fe3b4'];
+const lean = [-7, 5, -4, 8, -5, 6, -8];
+const letters = (word: string, from: number) => [...word].map((letter, i) => ({ letter, face: paint[(i + from) % 7], turn: lean[(i + from) % 7] }));
+---
+<Tag class="logo">
+  <span class="away">Cute Dragons X</span>
+  <span class="row cute toon" aria-hidden="true">{letters('Cute', 1).map((l) => <i style={`--face:${l.face};--turn:${l.turn}deg`}>{l.letter}</i>)}</span>
+  <span class="row dragons toon" aria-hidden="true">{letters('Dragons', 0).map((l) => <i style={`--face:${l.face};--turn:${l.turn}deg`}>{l.letter}</i>)}<i class="x">X</i></span>
+</Tag>
+<style>
+  .logo { font-size: var(--logo, min(17vw, 34vh)); width: fit-content; position: relative; }
+  .row { display: flex; width: fit-content; --deep: #fff; }
+  .cute { font-size: 0.72em; margin-left: 0.25em; margin-bottom: -0.08em; }
+  i { font-style: normal; color: var(--face); rotate: var(--turn); margin-inline: 0.012em; position: relative; transition: scale 0.2s, rotate 0.2s; }
+  i:hover { scale: 1.18; rotate: calc(var(--turn) * -2); z-index: 2; }
+  .x { font-size: 1.75em; line-height: 0.6; align-self: flex-end; margin-left: 0.02em; --face: #ff3d9e; --deep: var(--sun); rotate: 8deg; color: #fff; }
+</style>

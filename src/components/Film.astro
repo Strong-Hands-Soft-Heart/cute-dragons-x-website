@@ -1,0 +1,19 @@
+---
+/** A film from the game that plays by itself when you can see it. With less movement, or before the film is made: its first picture. */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { Image } from 'astro:assets';
+import { picture } from '../data/pictures';
+interface Props { name: string; alt: string; first?: boolean }
+const { name, alt, first = false } = Astro.props;
+const made = existsSync(join(process.cwd(), 'public/film', `${name}.mp4`));
+---
+<Image src={picture('film', name)} alt={alt} widths={[640, 1280]} sizes="100vw" loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} />
+{made && <video data-film muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+  <source src={`/film/${name}.webm`} type="video/webm" />
+  <source src={`/film/${name}.mp4`} type="video/mp4" />
+</video>}
+<style>
+  video { opacity: 0; transition: opacity 0.4s; }
+  video:global(.on) { opacity: 1; }
+</style>

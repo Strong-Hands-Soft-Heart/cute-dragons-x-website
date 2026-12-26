@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Back from '../components/Back.astro';
+const all = (await getCollection('play')).sort((a, b) => a.data.order - b.data.order);
+const faces = ['var(--sun)', '#fff', 'var(--lime)', 'var(--bubble)', 'var(--sky)'];
+const deeps = ['var(--pink)', 'var(--grape)', 'var(--orange)', 'var(--sky)', '#fff'];
+const list = { '@type': 'ItemList', name: 'Things to do in Cute Dragons X', itemListElement: all.map((one, i) => ({ '@type': 'ListItem', position: i + 1, name: `${one.data.word}: ${one.data.line}` })) };
+---
+<Base title="What can you do? Fly, race, skate, build | Cute Dragons X" description="Fly, race, skate, dance, swim, cook, build a house, ride a giant and play together on one screen. See everything you can do in Cute Dragons X." data={[list]} trail={[['Play', '/play']]}>
+  <div class="top" style="--tint:var(--orange)"><h1 class="toon wide" style="--n:11;--face:var(--sun)">Let's play!</h1></div>
+  {all.map((one, i) => (
+    <section class="panel zig" id={one.id} style={`background:${one.data.colour}`}>
+      <Back film={one.data.film} picture={one.data.picture} alt={one.data.alt} />
+      <div class:list={['front', { right: i % 2 }]}><h2 class="toon wide" style={`--n:${Math.max(one.data.word.length, 4)};--most:50vh;--face:${faces[i % 5]};--deep:${deeps[i % 5]}`}>{one.data.word}</h2><p class="tag">{one.data.line}</p></div>
+    </section>
+  ))}
+</Base>
+<style>.right { align-items: flex-end !important; }</style>

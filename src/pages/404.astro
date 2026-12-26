@@ -1,0 +1,9 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { picture } from '../data/pictures';
+---
+<Base title="Lost! | Cute Dragons X" description="This page flew away. Come back and meet the dragons of Cute Dragons X.">
+  <section><div class="rays" aria-hidden="true"></div><h1 class="toon wide" style="--n:8;--face:var(--sun)">Uh oh!</h1><Image class="sticker" src={picture('dragons', 'lana')} alt="" width={800} loading="eager" /><p class="tag">This page flew away. Come back and meet the dragons of Cute Dragons X.</p><a class="candy" href="/">Fly home</a></section>
+</Base>
+<style>section { position: relative; overflow: clip; min-height: 100svh; background: var(--sky); display: grid; justify-items: center; align-content: center; gap: 3vh; padding: 16vh 16px; } section > :not(.rays) { position: relative; } img { width: min(80vw, 60vh); }</style>

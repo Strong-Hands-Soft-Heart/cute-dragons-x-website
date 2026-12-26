@@ -1,0 +1,502 @@
+[
+ {
+  "id": "bay_turtles",
+  "name": "Bay Turtles"
+ },
+ {
+  "id": "candy_bunnies",
+  "name": "Chocolate Bunnies"
+ },
+ {
+  "id": "candy_gingerbread",
+  "name": "Gingerbread Children"
+ },
+ {
+  "id": "candy_gummies_green",
+  "name": "Green Gummy Bears"
+ },
+ {
+  "id": "candy_gummies_red",
+  "name": "Red Gummy Bears"
+ },
+ {
+  "id": "candy_gummies_yellow",
+  "name": "Yellow Gummy Bears"
+ },
+ {
+  "id": "candy_sheep_blue",
+  "name": "Blue Candy Sheep"
+ },
+ {
+  "id": "candy_sheep_pink",
+  "name": "Pink Candy Sheep"
+ },
+ {
+  "id": "carousel_ponies",
+  "name": "Carousel Ponies"
+ },
+ {
+  "id": "castle_hermits",
+  "name": "Hermit Crabs"
+ },
+ {
+  "id": "castle_turtles",
+  "name": "Castle Turtles"
+ },
+ {
+  "id": "cave_bats",
+  "name": "Cave Bats"
+ },
+ {
+  "id": "cave_bear",
+  "name": "Cave Bear"
+ },
+ {
+  "id": "cave_cubs",
+  "name": "Bear Cubs"
+ },
+ {
+  "id": "cave_moles",
+  "name": "Cave Moles"
+ },
+ {
+  "id": "city_birds",
+  "name": "Plaza Birds"
+ },
+ {
+  "id": "city_bunnies",
+  "name": "Garden Bunnies"
+ },
+ {
+  "id": "city_capybaras",
+  "name": "Bathing Capybaras"
+ },
+ {
+  "id": "city_ducks",
+  "name": "City Ducks"
+ },
+ {
+  "id": "city_ponies",
+  "name": "Market Ponies"
+ },
+ {
+  "id": "city_squirrels",
+  "name": "City Squirrels"
+ },
+ {
+  "id": "garden_ants",
+  "name": "Busy Ants"
+ },
+ {
+  "id": "garden_bumblebees",
+  "name": "Bumblebees"
+ },
+ {
+  "id": "garden_caterpillars",
+  "name": "Caterpillars"
+ },
+ {
+  "id": "garden_ladybirds",
+  "name": "Big Ladybirds"
+ },
+ {
+  "id": "garden_mice",
+  "name": "Boot Mice"
+ },
+ {
+  "id": "garden_snails",
+  "name": "Snails"
+ },
+ {
+  "id": "ice_narwhals",
+  "name": "Narwhals"
+ },
+ {
+  "id": "ice_puffers",
+  "name": "Snowball Puffers"
+ },
+ {
+  "id": "ice_seahorses",
+  "name": "Ice Seahorses"
+ },
+ {
+  "id": "kelp_otters",
+  "name": "Sea Otters"
+ },
+ {
+  "id": "kelp_seahorses",
+  "name": "Kelp Seahorses"
+ },
+ {
+  "id": "kingdom_crabs",
+  "name": "Guard Crabs"
+ },
+ {
+  "id": "kingdom_queen",
+  "name": "Queen of the Sea"
+ },
+ {
+  "id": "kingdom_seahorses",
+  "name": "Royal Seahorses"
+ },
+ {
+  "id": "lights_lantern_fish",
+  "name": "Lantern Fish"
+ },
+ {
+  "id": "mill_lambs",
+  "name": "Little Lambs"
+ },
+ {
+  "id": "moon_frogs",
+  "name": "Moon Frogs"
+ },
+ {
+  "id": "moon_hares",
+  "name": "Moon Hares"
+ },
+ {
+  "id": "moon_hedgehogs",
+  "name": "Moon Hedgehogs"
+ },
+ {
+  "id": "moon_mice",
+  "name": "Moon Mice"
+ },
+ {
+  "id": "moon_water_bears",
+  "name": "Water Bears"
+ },
+ {
+  "id": "nest_chicks",
+  "name": "Baby Birds"
+ },
+ {
+  "id": "nest_mother",
+  "name": "Mother Bird"
+ },
+ {
+  "id": "reef_clownfish",
+  "name": "Reef Clownfish"
+ },
+ {
+  "id": "reef_puffers",
+  "name": "Reef Puffer Fish"
+ },
+ {
+  "id": "reef_turtles",
+  "name": "Reef Turtles"
+ },
+ {
+  "id": "sea_clownfish",
+  "name": "Clownfish"
+ },
+ {
+  "id": "sea_crabs",
+  "name": "Big Crabs"
+ },
+ {
+  "id": "sea_octopuses",
+  "name": "Octopuses"
+ },
+ {
+  "id": "sea_puffers",
+  "name": "Puffer Fish"
+ },
+ {
+  "id": "sea_seahorses",
+  "name": "Seahorses"
+ },
+ {
+  "id": "sea_turtles",
+  "name": "Sea Turtles"
+ },
+ {
+  "id": "ship_crabs",
+  "name": "Pirate Crabs"
+ },
+ {
+  "id": "ship_octopuses",
+  "name": "Pirate Octopuses"
+ },
+ {
+  "id": "ship_puffers",
+  "name": "Pirate Puffers"
+ },
+ {
+  "id": "sky_castle_foal_asleep",
+  "name": "Sleepy Foal"
+ },
+ {
+  "id": "sky_castle_foals",
+  "name": "Winged Foals"
+ },
+ {
+  "id": "sky_castle_mice",
+  "name": "Castle Mice"
+ },
+ {
+  "id": "sky_castle_swans",
+  "name": "Cloud Swans"
+ },
+ {
+  "id": "sky_harbour_ginger_cats",
+  "name": "Ginger Sailor Cats"
+ },
+ {
+  "id": "sky_harbour_grey_cats",
+  "name": "Grey Sailor Cats"
+ },
+ {
+  "id": "sky_harbour_pelicans",
+  "name": "Pelicans"
+ },
+ {
+  "id": "sky_harbour_puffins",
+  "name": "Puffins"
+ },
+ {
+  "id": "sky_rainbow_flamingos",
+  "name": "Pink Flamingos"
+ },
+ {
+  "id": "sky_rainbow_frogs_gold",
+  "name": "Yellow Frogs"
+ },
+ {
+  "id": "sky_rainbow_frogs_red",
+  "name": "Red Frogs"
+ },
+ {
+  "id": "sky_rainbow_frogs_sky",
+  "name": "Blue Frogs"
+ },
+ {
+  "id": "sky_stars_dormice",
+  "name": "Dormice"
+ },
+ {
+  "id": "sky_stars_flock",
+  "name": "Dream Sheep"
+ },
+ {
+  "id": "sky_stars_owls",
+  "name": "Sleepy Owls"
+ },
+ {
+  "id": "sleepy_badgers",
+  "name": "Sleepy Badgers"
+ },
+ {
+  "id": "turtle_geckos",
+  "name": "Volcano Geckos"
+ },
+ {
+  "id": "under_badgers",
+  "name": "Badgers"
+ },
+ {
+  "id": "under_beetles",
+  "name": "Jewel Beetles"
+ },
+ {
+  "id": "under_king",
+  "name": "Mole King"
+ },
+ {
+  "id": "under_moles",
+  "name": "Miner Moles"
+ },
+ {
+  "id": "under_olms",
+  "name": "Cave Salamanders"
+ },
+ {
+  "id": "under_pangolin",
+  "name": "Golden Pangolin"
+ },
+ {
+  "id": "under_queen",
+  "name": "Mole Queen"
+ },
+ {
+  "id": "under_snails",
+  "name": "Cave Snails"
+ },
+ {
+  "id": "vents_octopuses",
+  "name": "Bubble Octopuses"
+ },
+ {
+  "id": "bats",
+  "name": "Bats"
+ },
+ {
+  "id": "bees",
+  "name": "Bees"
+ },
+ {
+  "id": "birds",
+  "name": "Birds"
+ },
+ {
+  "id": "bunnies",
+  "name": "Bunnies"
+ },
+ {
+  "id": "butterflies",
+  "name": "Butterflies"
+ },
+ {
+  "id": "capybaras",
+  "name": "Capybaras"
+ },
+ {
+  "id": "chicks",
+  "name": "Chicks"
+ },
+ {
+  "id": "cloud_birds",
+  "name": "Cloud Birds"
+ },
+ {
+  "id": "cloud_bunnies",
+  "name": "Cloud Bunnies"
+ },
+ {
+  "id": "cloud_sheep",
+  "name": "Cloud Sheep"
+ },
+ {
+  "id": "cloud_whales",
+  "name": "Cloud Whales"
+ },
+ {
+  "id": "crabs",
+  "name": "Crabs"
+ },
+ {
+  "id": "deer",
+  "name": "Deer"
+ },
+ {
+  "id": "dolphins",
+  "name": "Dolphins"
+ },
+ {
+  "id": "dragonflies",
+  "name": "Dragonflies"
+ },
+ {
+  "id": "ducks",
+  "name": "Ducks"
+ },
+ {
+  "id": "ember_flies",
+  "name": "Fire Flies"
+ },
+ {
+  "id": "fireflies",
+  "name": "Fireflies"
+ },
+ {
+  "id": "fish",
+  "name": "Little Fish"
+ },
+ {
+  "id": "flamingos",
+  "name": "Flamingos"
+ },
+ {
+  "id": "foxes",
+  "name": "Foxes"
+ },
+ {
+  "id": "frogs",
+  "name": "Frogs"
+ },
+ {
+  "id": "glow_moths",
+  "name": "Glow Moths"
+ },
+ {
+  "id": "hedgehogs",
+  "name": "Hedgehogs"
+ },
+ {
+  "id": "ladybirds",
+  "name": "Ladybirds"
+ },
+ {
+  "id": "meerkats",
+  "name": "Meerkats"
+ },
+ {
+  "id": "moon_deer",
+  "name": "Moon Deer"
+ },
+ {
+  "id": "moon_foxes",
+  "name": "Moon Foxes"
+ },
+ {
+  "id": "owls",
+  "name": "Owls"
+ },
+ {
+  "id": "penguins",
+  "name": "Penguins"
+ },
+ {
+  "id": "ponies",
+  "name": "Ponies"
+ },
+ {
+  "id": "reef_fish",
+  "name": "Reef Fish"
+ },
+ {
+  "id": "sea_gliders",
+  "name": "Swimming Turtles"
+ },
+ {
+  "id": "sea_shoals",
+  "name": "Rainbow Fish"
+ },
+ {
+  "id": "seals",
+  "name": "Seals"
+ },
+ {
+  "id": "snow_birds",
+  "name": "Snow Birds"
+ },
+ {
+  "id": "snow_foxes",
+  "name": "Snow Foxes"
+ },
+ {
+  "id": "snow_hares",
+  "name": "Snow Hares"
+ },
+ {
+  "id": "squirrels",
+  "name": "Squirrels"
+ },
+ {
+  "id": "tortoises",
+  "name": "Tortoises"
+ },
+ {
+  "id": "turtles",
+  "name": "Turtles"
+ },
+ {
+  "id": "warm_birds",
+  "name": "Warm Birds"
+ },
+ {
+  "id": "warm_lizards",
+  "name": "Warm Lizards"
+ }
+]

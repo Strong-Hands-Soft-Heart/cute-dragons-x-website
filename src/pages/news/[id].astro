@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Back from '../../components/Back.astro';
+import { SITE } from '../../data/site';
+export const getStaticPaths = (async () => (await getCollection('news')).map((post) => ({ params: { id: post.id }, props: { post } }))) satisfies GetStaticPaths;
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, line, date, picture, alt } = post.data;
+const card = await getImage({ src: picture, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 });
+const data = [{ '@type': 'BlogPosting', headline: title, description: line, datePublished: date.toISOString().slice(0, 10), image: new URL(card.src, Astro.site).href, url: new URL(`/news/${post.id}`, Astro.site).href, author: { '@type': 'Organization', name: SITE.maker, url: SITE.makerUrl } }];
+---
+<Base title={`${title} | Cute Dragons X`} description={line} card={card.src} cardAlt={alt} data={data} trail={[['News', '/news'], [title, `/news/${post.id}`]]} type="article">
+  <section class="panel"><Back picture={picture} alt={alt} first /><div class="front"><span></span><h1 class="toon big">{title}</h1></div></section>
+  <article><Content /><p><time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</time></p><p><a class="candy" href="/news">More news</a></p></article>
+</Base>
+<style>
+  .panel { min-height: 82svh; }
+  article { background: var(--dots) 0 0 / 40px 40px var(--sun); border-top: var(--rim) solid var(--ink); padding: 9vh var(--pad); font-size: 1.25em; display: grid; gap: 0.8em; justify-items: center; text-align: center; }
+  article :global(p) { max-width: 30em; }
+</style>

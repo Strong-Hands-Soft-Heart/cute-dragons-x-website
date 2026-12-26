@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { DRAGONS, YOURS, FRIENDS, GIANTS } from '../../data/site';
+import { picture } from '../../data/pictures';
+const groups = [
+  { name: 'Be one of these!', line: 'Or change it all and make your own.', list: YOURS, tint: 'var(--sky)', face: 'var(--sun)' },
+  { name: 'Find these friends!', line: 'Give a snack. Give a hug. Now you are friends.', list: FRIENDS.filter((one) => one.group === 'friend'), tint: 'var(--pink)', face: 'var(--lime)' },
+  { name: 'Say hi to the giants!', line: 'They walk, eat, sing and fly.', list: GIANTS, tint: 'var(--orange)', face: '#fff' },
+];
+const list = { '@type': 'ItemList', name: 'The dragons of Cute Dragons X', numberOfItems: DRAGONS.length, itemListElement: DRAGONS.map((one, i) => ({ '@type': 'ListItem', position: i + 1, name: one.name, url: new URL(`/dragons/${one.id}`, Astro.site).href })) };
+---
+<Base title={`Meet all ${DRAGONS.length} dragons | Cute Dragons X`} description={`${YOURS.length} dragons to be, ${FRIENDS.length} kinds of dragon friends to find, and ${GIANTS.length} giants. See every dragon in Cute Dragons X.`} data={[list]} trail={[['Dragons', '/dragons']]}>
+  <div class="top"><h1 class="toon wide" style={`--n:11;--face:var(--sun)`}>{DRAGONS.length} dragons!</h1></div>
+  {groups.map((group) => (
+    <section class="zig" style={`background:${group.tint}`}>
+      <h2 class="toon big" style={`--face:${group.face};--deep:var(--ink)`}>{group.name}</h2>
+      <p class="tag">{group.line}</p>
+      <ul>
+        {group.list.map((one, i) => (
+          <li style={`--c:${one.skin};--t:${one.trim};--turn:${[-2, 1.5, -1, 2][i % 4]}deg`}>
+            <a href={`/dragons/${one.id}`}>
+              <Image class="sticker" src={picture('dragons', one.id)} alt="" widths={[320, 640]} sizes="(max-width: 760px) 50vw, 25vw" loading={i < 4 && group === groups[0] ? 'eager' : 'lazy'} />
+              <b>{one.name}</b>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+<style>
+  section { padding: clamp(50px, 9vh, 120px) clamp(10px, 2vw, 40px) clamp(90px, 13vh, 170px); display: grid; justify-items: center; text-align: center; gap: 3vh; }
+  ul { list-style: none; padding: 0; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; --gap: clamp(10px, 1.5vw, 28px); gap: var(--gap); margin-top: 2vh; }
+  li { width: calc(50% - var(--gap) / 2); rotate: var(--turn); transition: rotate 0.2s, scale 0.2s; }
+  li:hover { rotate: 0deg; scale: 1.05; z-index: 2; }
+  /* A card from a pack. */
+  a { display: grid; height: 100%; grid-template-rows: 1fr auto; text-decoration: none; border: var(--rim) solid var(--ink); border-radius: clamp(18px, 2vw, 36px); overflow: hidden; background: var(--dots) 0 0 / 26px 26px, linear-gradient(135deg, var(--c), var(--t)); box-shadow: 0 8px 0 var(--ink); }
+  a img { width: 100%; height: 100%; object-fit: contain; aspect-ratio: 1; scale: 1.22; transition: scale 0.2s; }
+  a:hover img { scale: 1.34; }
+  b { background: var(--sun); border-top: var(--rim) solid var(--ink); font: 400 clamp(1.4rem, 2.6vw, 3rem)/1 var(--toon); padding: 0.32em 0.3em 0.36em; }
+  @media (min-width: 760px) { li { width: calc(20% - var(--gap) * 0.8); } }
+</style>

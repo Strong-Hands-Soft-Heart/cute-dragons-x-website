@@ -1,0 +1,104 @@
+/* Cute Dragons X: a toy advert from 1994. Everything is full width, loud, and soft at the corners. */
+@font-face { font-family: 'Lilita One'; src: url('/fonts/lilita_one.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Fredoka'; src: url('/fonts/fredoka.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --ink: #2e0f6b;
+  --pink: #ff3d9e;
+  --bubble: #ff9fd6;
+  --grape: #7a35e8;
+  --sky: #1fc3ff;
+  --sun: #ffe11f;
+  --lime: #a6ee2d;
+  --orange: #ff7b1c;
+  --mint: #3fe3b4;
+  --milk: #fffbf0;
+  --toon: 'Lilita One', 'Arial Black', system-ui, sans-serif;
+  --round: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  --pad: clamp(16px, 4vw, 72px);
+  --rim: clamp(4px, 0.5vw, 8px);
+  --dots: radial-gradient(circle, var(--dot, #fff6) 22%, transparent 24%);
+  --check: conic-gradient(var(--a, var(--ink)) 25%, var(--b, #fff) 0 50%, var(--a, var(--ink)) 0 75%, var(--b, #fff) 0);
+  /* Squiggles, triangles and rings, as on a pencil case. */
+  --memphis: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%23ffe11f' d='M18 52q12-26 24 0t24 0 24 0'/%3E%3Cpath stroke='%231fc3ff' d='M178 24l34 12-26 26z'/%3E%3Ccircle cx='70' cy='140' r='17' stroke='%23a6ee2d'/%3E%3Cpath stroke='%23fff' d='M150 112l22 22m0-22l-22 22'/%3E%3Cpath stroke='%23ff7b1c' d='M196 178l14-22 14 22 14-22'/%3E%3Cpath stroke='%23fff' d='M24 214h30m-15-15v30'/%3E%3Cpath stroke='%233fe3b4' d='M112 212q14 26 28 0t28 0'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { overflow-x: clip; }
+body { font: 700 clamp(1.15rem, 0.9rem + 0.8vw, 1.7rem)/1.35 var(--round); color: var(--ink); background: var(--pink); overflow-x: clip; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 5px solid var(--sun); outline-offset: 3px; box-shadow: 0 0 0 10px var(--ink); border-radius: 12px; }
+.away { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 99; top: -120px; left: 16px; padding: 12px 24px; background: var(--sun); border-radius: 99px; }
+.skip:focus { top: 16px; }
+
+/* --- Letters --- */
+
+/* Fat letters with a rim and a thick side, like foam. --n is how many letters must fit across the screen. */
+.toon {
+  --side: clamp(4px, 0.07em, 16px);
+  font: 400 1em/0.88 var(--toon); text-transform: uppercase; letter-spacing: -0.01em; color: var(--face, #fff);
+  -webkit-text-stroke: clamp(6px, 0.09em, 24px) var(--edge, var(--ink)); paint-order: stroke fill;
+  text-shadow: 0 calc(var(--side) * 0.34) 0 var(--edge, var(--ink)), 0 calc(var(--side) * 0.67) 0 var(--edge, var(--ink)), 0 var(--side) 0 var(--edge, var(--ink)),
+    0 calc(var(--side) * 1.35) 0 var(--deep, var(--pink)), 0 calc(var(--side) * 1.7) 0 var(--deep, var(--pink)), 0 calc(var(--side) * 2) 0 var(--deep, var(--pink));
+}
+.wide { font-size: min(calc(158vw / var(--n, 8)), var(--most, 34vh)); white-space: nowrap; }
+.big { font-size: clamp(2.8rem, 9vw, 10rem); text-wrap: balance; }
+.mid { font-size: clamp(2rem, 4.6vw, 5rem); text-wrap: balance; }
+
+/* --- Things to press --- */
+
+.candy {
+  --c: var(--sun);
+  display: inline-block; padding: 0.55em 1.15em 0.6em; border: var(--rim) solid var(--ink); border-radius: 99px; background: linear-gradient(#fff9 0 8%, #fff0 46%), var(--c);
+  color: var(--ink); font: 400 clamp(1.3rem, 2vw, 2.3rem)/1 var(--toon); text-decoration: none; text-transform: uppercase; box-shadow: 0 0.32em 0 var(--ink); transition: transform 0.12s, box-shadow 0.12s;
+}
+.candy:hover { transform: translateY(-0.12em) rotate(-2deg) scale(1.05); box-shadow: 0 0.44em 0 var(--ink); }
+.candy:active { transform: translateY(0.24em); box-shadow: 0 0.08em 0 var(--ink); }
+
+/* --- Strips between things --- */
+
+.checks { height: clamp(36px, 5vw, 88px); background: var(--check) 0 0 / clamp(36px, 5vw, 88px) clamp(36px, 5vw, 88px); border-block: var(--rim) solid var(--ink); }
+.zig { position: relative; }
+.zig::before {
+  --z: clamp(28px, 4vw, 70px);
+  content: ''; position: absolute; z-index: 3; inset: calc(var(--z) * -1 + 1px) 0 auto; height: var(--z); background: inherit;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--z) * 2) 100%;
+}
+.rays { position: absolute; inset: -60vmax; background: repeating-conic-gradient(var(--ray, #ffffff4d) 0 9deg, #0000 9deg 18deg); animation: turn 90s linear infinite; pointer-events: none; }
+
+/* --- Pages --- */
+
+.panel { position: relative; min-height: min(100svh, 1300px); overflow: clip; display: grid; }
+.panel > .back, .panel > .back video, .panel > .back img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .panel:not(.hero) { min-height: 58svh; } }
+.panel > .front { position: relative; z-index: 2; padding: clamp(28px, 6vh, 90px) var(--pad) clamp(60px, 11vh, 120px); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; pointer-events: none; }
+.panel > .front > * { pointer-events: auto; }
+.tag { display: inline-block; padding: 0.4em 0.9em; border: var(--rim) solid var(--ink); border-radius: 0.8em; background: var(--milk); font-size: clamp(1.2rem, 2.2vw, 2.4rem); line-height: 1.15; rotate: -1.5deg; box-shadow: 0 0.2em 0 var(--ink); text-wrap: balance; }
+.top { position: relative; overflow: clip; padding: clamp(110px, 17vh, 200px) var(--pad) clamp(60px, 10vh, 130px); text-align: center; background: var(--memphis) var(--tint, var(--grape)); }
+.top > * { position: relative; }
+
+/* A round label with points, turning a little. */
+.burst {
+  display: grid; place-content: center; width: clamp(130px, 17vw, 300px); aspect-ratio: 1; padding: 1.4em; text-align: center; background: var(--sun); color: var(--ink); font: 400 clamp(1.2rem, 2.1vw, 2.7rem)/0.95 var(--toon); text-transform: uppercase;
+  clip-path: polygon(50% 0, 59% 13%, 73% 5%, 77% 20%, 93% 20%, 91% 36%, 100% 50%, 91% 64%, 93% 80%, 77% 80%, 73% 95%, 59% 87%, 50% 100%, 41% 87%, 27% 95%, 23% 80%, 7% 80%, 9% 64%, 0 50%, 9% 36%, 7% 20%, 23% 20%, 27% 5%, 41% 13%);
+  animation: wobble 3s ease-in-out infinite;
+}
+
+.sticker { filter: drop-shadow(0 6px 5px #2e0f6b66); }
+
+@keyframes turn { to { rotate: 360deg; } }
+@keyframes wobble { 50% { rotate: 9deg; scale: 1.06; } }
+@keyframes hop { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -9%; rotate: 3deg; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes boing { 0% { scale: 0.6 0.4; } 45% { scale: 1.12 0.94; } 70% { scale: 0.96 1.05; } 100% { scale: 1; } }
+
+/* The "Stop moving" button, and people who asked their computer for less movement. */
+.still *, .still *::before, .still *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

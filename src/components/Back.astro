@@ -1,0 +1,11 @@
+---
+/** What fills a panel: a film when there is one, or a picture. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Film from './Film.astro';
+interface Props { film?: string; picture: ImageMetadata; alt: string; first?: boolean }
+const { film, picture, alt, first = false } = Astro.props;
+---
+<div class="back">
+  {film ? <Film name={film} alt={alt} first={first} /> : <Image src={picture} alt={alt} widths={[640, 1100, 1600]} sizes="100vw" loading={first ? 'eager' : 'lazy'} />}
+</div>

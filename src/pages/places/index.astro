@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const all = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { kind: 'island', name: 'The island', tint: 'var(--lime)' },
+  { kind: 'hidden', name: 'Secret worlds', tint: 'var(--pink)' },
+  { kind: 'sky', name: 'Up in the clouds', tint: 'var(--sky)' },
+  { kind: 'sea', name: 'Down in the sea', tint: '#0b7fd6' },
+  { kind: 'people', name: 'Across the water', tint: 'var(--orange)' },
+].map((group) => ({ ...group, list: all.filter((one) => one.data.kind === group.kind) }));
+const list = { '@type': 'ItemList', name: 'Places in Cute Dragons X', numberOfItems: all.length, itemListElement: all.map((one, i) => ({ '@type': 'ListItem', position: i + 1, name: one.data.name, url: new URL(`/places/${one.id}`, Astro.site).href })) };
+---
+<Base title={`${all.length} places to fly to | Cute Dragons X`} description="Candy Land, the Moon, a castle on the clouds, a kingdom under the sea and a city for dragons. See every place in Cute Dragons X." data={[list]} trail={[['Places', '/places']]}>
+  <div class="top" style="--tint:var(--sky)"><h1 class="toon wide" style="--n:12;--face:var(--sun)">Where to go?</h1></div>
+  {groups.map((group, g) => (
+    <section class="zig" style={`background:${group.tint}`}>
+      <h2 class="toon big">{group.name}</h2>
+      <ul>
+        {group.list.map((one, i) => (
+          <li><a href={`/places/${one.id}`}><Image src={one.data.picture} alt={one.data.alt} widths={[640, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading={g === 0 && i < 2 ? 'eager' : 'lazy'} /><span class="toon mid" style={`--face:${['var(--sun)', '#fff', 'var(--lime)', 'var(--bubble)'][i % 4]}`}>{one.data.name}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+<style>
+  section { padding: clamp(50px, 9vh, 120px) 0 clamp(70px, 8vh, 110px); text-align: center; }
+  /* Edge to edge, two by two; an odd last one takes the whole row. */
+  ul { list-style: none; padding: 0; margin-top: 5vh; display: grid; grid-template-columns: 1fr 1fr; border-top: var(--rim) solid var(--ink); }
+  li { position: relative; overflow: hidden; border-bottom: var(--rim) solid var(--ink); height: clamp(260px, 56vh, 700px); }
+  li:nth-child(odd):not(:last-child) { border-right: var(--rim) solid var(--ink); }
+  li:last-child:nth-child(odd) { grid-column: 1 / -1; height: clamp(300px, 72vh, 900px); }
+  img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.4s; }
+  li:hover img { scale: 1.08; }
+  span { position: absolute; left: 0; right: 0; bottom: 0.5em; font-size: clamp(2.2rem, 5.4vw, 6rem); rotate: -2deg; }
+  a { display: block; height: 100%; }
+  a:focus-visible { outline-offset: -12px; box-shadow: none; }
+  @media (max-width: 640px) { ul { grid-template-columns: 1fr; } li, li:last-child:nth-child(odd) { height: 42svh; border-right: 0 !important; } span { font-size: 12vw; } }
+</style>

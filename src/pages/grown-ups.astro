@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+import { picture } from '../data/pictures';
+const asked = [
+  ['What is Cute Dragons X?', 'A cozy 3D game for kids. You are a little dragon on a big island. You fly, make friends, race, and build a home.'],
+  ['Is it scary?', 'No. Nobody gets hurt and nobody loses. There are no enemies and no angry timers. Nights are never black.'],
+  ['Does my child need to read?', 'No. Pictures show what to do, and they match the controller in your hands.'],
+  ['Can we play together?', 'Yes. Two players can share one screen, or play from two computers on the same home network.'],
+  ['What do we play with?', 'A PlayStation, Xbox or Nintendo controller, or a keyboard and mouse.'],
+  ['Are there ads or chat?', 'No ads. No chat. No accounts.'],
+  ['Which languages?', 'English and Spanish.'],
+  ['When can we play?', 'Soon! It is not for sale yet. We will say so in the news on this site.'],
+  ['Who made it?', 'A grown-up and their 6-year-old, over the holidays. It is completely vibe coded: they had the ideas and made the choices, and Claude, an AI, wrote the code. It is just for fun.'],
+] as const;
+const data = [{ '@type': 'FAQPage', mainEntity: asked.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+const signs = [['No fighting', 'pink'], ['No ads', 'sky'], ['No chat', 'lime'], ['No reading needed', 'sun']];
+---
+<Base title="For grown-ups | Cute Dragons X" description="No fighting, no ads, no chat, no reading needed. What Cute Dragons X is, who made it, and how to play it together." data={data} trail={[['Grown-ups', '/grown-ups']]}>
+  <div class="top" style="--tint:var(--grape)"><h1 class="toon wide" style="--n:14;--face:var(--sun)">Hi, grown-ups!</h1></div>
+  <ul class="signs">{signs.map(([word, c]) => <li style={`background:var(--${c})`} class="toon">{word}</li>)}</ul>
+  <section>
+    {asked.map(([q, a], i) => (
+      <div class="ask" style={`--c:var(--${['bubble', 'mint', 'sun', 'sky'][i % 4]})`}><h2>{q}</h2><p>{a}</p></div>
+    ))}
+  </section>
+  <section class="made zig">
+    <Image class="sticker" src={picture('dragons', 'big-dragon')} alt="" widths={[600, 1000]} sizes="60vw" loading="lazy" />
+    <p class="toon big" style="--face:#fff;--deep:var(--grape)">Made by a grown-up and a 6-year-old</p>
+    <p class="tag">Published by <a href={SITE.makerUrl}>{SITE.maker}</a></p>
+  </section>
+</Base>
+<style>
+  .signs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-block: var(--rim) solid var(--ink); }
+  .signs li { padding: 0.9em 0.3em 1em; text-align: center; display: grid; place-content: center; font-size: clamp(1.7rem, 4vw, 5rem); --deep: transparent; border-right: var(--rim) solid var(--ink); text-wrap: balance; }
+  .signs li:last-child { border-right: 0; }
+  section { background: var(--milk); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .ask { padding: clamp(28px, 4vw, 70px); background: var(--c); border: calc(var(--rim) / 2) solid var(--ink); }
+  h2 { font: 400 clamp(1.8rem, 3vw, 3.4rem)/1.05 var(--toon); margin-bottom: 0.4em; text-wrap: balance; }
+  .ask p { max-width: 34em; }
+  .made { background: var(--dots) 0 0 / 44px 44px var(--pink); display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 3vh; padding: 8vh var(--pad) 12vh; border-top: var(--rim) solid var(--ink); }
+  .made img { width: min(90vw, 1000px); }
+  @media (max-width: 760px) { .signs { grid-template-columns: 1fr 1fr; } .signs li:nth-child(2) { border-right: 0; } .signs li:nth-child(-n + 2) { border-bottom: var(--rim) solid var(--ink); } .signs li { font-size: 9vw; } }
+</style>

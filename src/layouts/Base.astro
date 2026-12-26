@@ -1,0 +1,103 @@
+---
+import '../styles/site.css';
+import { SITE, MENU } from '../data/site';
+import Logo from '../components/Logo.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The picture for shared links, 1200 x 630, from the root of the site. */
+  card?: string;
+  cardAlt?: string;
+  /** What this page is about, for search engines (schema.org). */
+  data?: Record<string, unknown>[];
+  /** The pages above this one: [name, path]. */
+  trail?: [string, string][];
+  type?: 'website' | 'article';
+}
+const { title, description, card = '/share.jpg', cardAlt = 'A little pink dragon flying over flower hills', data = [], trail = [], type = 'website' } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
+const url = new URL(path, Astro.site).href.replace(/\/$/, path === '/' ? '/' : '');
+const image = new URL(card, Astro.site).href;
+const crumbs = trail.length > 0 && {
+  '@type': 'BreadcrumbList',
+  itemListElement: [[SITE.name, '/'], ...trail].map(([name, to], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(to!, Astro.site).href })),
+};
+const graph = { '@context': 'https://schema.org', '@graph': [...data, ...(crumbs ? [crumbs] : [])] };
+const here = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {Astro.url.pathname.includes('404') ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="theme-color" content="#ff3d9e" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={cardAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon-64.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Cute Dragons X news" href="/news.xml" />
+    <link rel="preload" href="/fonts/lilita_one.woff2" as="font" type="font/woff2" crossorigin />
+    {graph['@graph'].length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the dragons</a>
+    <header>
+      {path !== '/' && <a class="home" href="/" aria-label="Cute Dragons X, front page"><Logo as="span" /></a>}
+      <nav aria-label="Main">
+        {MENU.map((one, i) => <a class="candy" style={`--c:var(--${['bubble', 'sky', 'lime', 'sun'][i]})`} href={one.href} aria-current={here(one.href)}>{one.word}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <a href="/" aria-label="Cute Dragons X, front page"><Logo as="span" /></a>
+      <p class="soon toon">{SITE.status}</p>
+      <nav aria-label="All pages">{[...MENU, { href: '/news', word: 'News' }].map((one) => <a href={one.href}>{one.word}</a>)}</nav>
+      <p class="by">A game by <a href={SITE.makerUrl}>{SITE.maker}</a>. Every dragon, picture and film here comes from the real game.</p>
+    </footer>
+    <div class="tools">
+      <button type="button" data-music aria-pressed="false"><span aria-hidden="true">♫</span><span class="say">Music</span></button>
+      <button type="button" data-still aria-pressed="false"><span aria-hidden="true">✋</span><span class="say">Stop moving</span></button>
+    </div>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>
+<style>
+  header { position: absolute; z-index: 20; inset: 0 0 auto; padding: clamp(12px, 2vh, 26px) var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 16px; pointer-events: none; }
+  header > * { pointer-events: auto; }
+  header .home { --logo: clamp(1.9rem, 3.6vw, 4rem); text-decoration: none; display: block; padding-bottom: 10px; }
+  header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: clamp(6px, 1vw, 18px); margin-left: auto; }
+  header .candy { font-size: clamp(1rem, 1.6vw, 1.8rem); }
+  header .candy[aria-current] { background: var(--milk); }
+  @media (max-width: 760px) {
+    header { flex-direction: column; gap: 6px; align-items: stretch; padding-inline: 10px; }
+    header .home { align-self: center; }
+    header nav { margin: 0; justify-content: space-between; flex-wrap: nowrap; }
+    header .candy { font-size: clamp(0.86rem, 4vw, 1.3rem); padding-inline: 0.65em; border-width: 3px; }
+  }
+  footer { position: relative; padding: clamp(60px, 10vh, 130px) var(--pad) 130px; text-align: center; background: var(--memphis) var(--grape); color: #fff; display: grid; justify-items: center; gap: clamp(20px, 3.5vh, 44px); border-top: var(--rim) solid var(--ink); }
+  footer > a { --logo: min(13vw, 26vh); text-decoration: none; }
+  .soon { font-size: clamp(2.4rem, 7vw, 7rem); --face: var(--sun); }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em 1.4em; font-size: 1.15em; }
+  .by { font-size: 0.85em; background: var(--ink); padding: 0.5em 1.1em; border-radius: 1.4em; }
+  .tools { position: fixed; z-index: 30; right: 14px; bottom: 14px; display: flex; gap: 10px; }
+  .tools button { min-width: 56px; height: 56px; padding: 0 16px; border: 4px solid var(--ink); border-radius: 99px; background: var(--milk); font-size: 1.05rem; line-height: 1; display: flex; align-items: center; gap: 8px; box-shadow: 0 5px 0 var(--ink); }
+  .tools button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+  .tools button[aria-pressed='true'] { background: var(--sun); }
+  @media (max-width: 760px) { .tools .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .tools button { justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { [data-still] { display: none !important; } }
+</style>

@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const all = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+const day = (date: Date) => date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<Base title="News | Cute Dragons X" description="What is new in Cute Dragons X, the cozy dragon game for kids. New dragons, new places, and when you can play." trail={[['News', '/news']]}>
+  <div class="top" style="--tint:var(--pink)"><h1 class="toon wide" style="--n:5;--most:40vh;--face:var(--sun);--deep:var(--sky)">News!</h1></div>
+  <ul>{all.map((one) => <li><a href={`/news/${one.id}`}><Image src={one.data.picture} alt={one.data.alt} widths={[640, 1600]} sizes="100vw" loading="eager" /><span class="words"><span class="toon big">{one.data.title}</span><span class="tag">{one.data.line} <time datetime={one.data.date.toISOString().slice(0, 10)}>{day(one.data.date)}</time></span></span></a></li>)}</ul>
+</Base>
+<style>
+  ul { list-style: none; padding: 0; } li { border-top: var(--rim) solid var(--ink); }
+  a { position: relative; display: block; height: 76svh; overflow: hidden; }
+  img { width: 100%; height: 100%; object-fit: cover; }
+  .words { position: absolute; inset: auto var(--pad) 5vh; display: grid; justify-items: start; gap: 2vh; }
+  time { display: block; font-size: 0.75em; }
+</style>

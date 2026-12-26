@@ -1,0 +1,50 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Back from '../../components/Back.astro';
+import { DRAGONS } from '../../data/site';
+import { picture } from '../../data/pictures';
+
+export const getStaticPaths = (async () => {
+  const all = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((place, i) => ({ params: { id: place.id }, props: { place, before: all.at(i - 1)!, after: all[(i + 1) % all.length]! } }));
+}) satisfies GetStaticPaths;
+
+const { place, before, after } = Astro.props;
+const { name, line, colour } = place.data;
+const live = DRAGONS.filter((one) => one.home && one.home === place.data.biome);
+const card = await getImage({ src: place.data.picture, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 });
+const description = `${name} in Cute Dragons X, a cozy dragon game for kids. ${line}`;
+const data = [{ '@type': 'WebPage', url: new URL(`/places/${place.id}`, Astro.site).href, name, description, primaryImageOfPage: new URL(card.src, Astro.site).href, isPartOf: { '@id': `${Astro.site!.href}#site` } }];
+---
+<Base title={`${name} | Cute Dragons X`} description={description} card={card.src} cardAlt={place.data.alt} data={data} trail={[['Places', '/places'], [name, `/places/${place.id}`]]}>
+  <section class="panel full" style={`background:${colour}`}>
+    <Back film={place.data.film} picture={place.data.picture} alt={place.data.alt} first />
+    <div class="front"><h1 class="toon wide" style={`--n:${Math.max(name.length, 6)};--most:44vh;--deep:${colour}`}>{name}</h1><p class="tag">{line}</p></div>
+  </section>
+  {live.length > 0 && (
+    <section class="live zig" style={`background:${colour}`}>
+      <h2 class="toon big" style="--deep:var(--ink)">Who lives here?</h2>
+      <ul>{live.map((one) => <li class:list={{ giant: one.group === 'giant' }}><a href={`/dragons/${one.id}`}><Image class="sticker" src={picture('dragons', one.id)} alt="" widths={[400, 800]} sizes="30vw" loading="lazy" /><b>{one.name}</b></a></li>)}</ul>
+    </section>
+  )}
+  <nav aria-label="More places">
+    {[before, after].map((one, i) => <a href={`/places/${one.id}`}><Image src={one.data.picture} alt="" widths={[640, 1000]} sizes="50vw" loading="lazy" /><span class="toon mid">{i === 0 ? '← ' : ''}{one.data.name}{i === 1 ? ' →' : ''}</span></a>)}
+  </nav>
+</Base>
+<style>
+  .full { min-height: 100svh; }
+  .full .front { padding-top: clamp(110px, 16vh, 190px); }
+  .live { padding: 9vh 2vw 12vh; text-align: center; }
+  ul { list-style: none; padding: 0; margin-top: 4vh; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1.5vw; }
+  li { width: clamp(140px, 21vw, 420px); transition: scale 0.2s; } li.giant { width: clamp(260px, 44vw, 860px); } li:hover { scale: 1.07; }
+  li a { display: grid; justify-items: center; text-decoration: none; }
+  b { font: 400 clamp(1.4rem, 2.6vw, 3rem)/1.2 var(--toon); background: var(--sun); border: var(--rim) solid var(--ink); padding: 0.1em 0.7em; border-radius: 99px; margin-top: -0.4em; position: relative; }
+  nav { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--rim) solid var(--ink); }
+  nav a { position: relative; height: clamp(180px, 40vh, 460px); overflow: hidden; display: grid; place-items: center; text-align: center; }
+  nav a + a { border-left: var(--rim) solid var(--ink); }
+  nav img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 0.4s; } nav a:hover img { scale: 1.08; }
+  nav span { position: relative; font-size: clamp(1.5rem, 4.2vw, 4.6rem); padding: 0 8px; }
+</style>
