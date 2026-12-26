@@ -32,7 +32,7 @@ The project is `cute-dragons-x`. A push to `main` updates the site, and other br
 
 ## Search engines
 
-Each dragon and each place has its own page, title, description, sharing picture and structured data. `sitemap-index.xml`, `robots.txt`, `news.xml` and `llms.txt` are made by the build. The address of the site is Vercel's production address, or `SITE_URL` when that is set.
+Each dragon and each place has its own page, title, description, sharing picture and structured data. `sitemap-index.xml`, `robots.txt`, `news.xml` and `llms.txt` are made by the build. The address of the site is in `astro.config.mjs`; `SITE_URL` wins over it.
 
 ## Rules
 

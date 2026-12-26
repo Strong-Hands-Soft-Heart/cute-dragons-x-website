@@ -2,9 +2,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// The address of the site. When there is a domain, set SITE_URL in Vercel; nothing else changes.
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const site = process.env.SITE_URL ?? (host ? `https://${host}` : 'https://cute-dragons-x.vercel.app');
+// The address of the site. SITE_URL in Vercel wins over it.
+const site = process.env.SITE_URL ?? 'https://cute-dragons-x.stronghandssoftheart.com';
 
 export default defineConfig({
   site,
