@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-import { SITE, MENU } from '../data/site';
+import { STATS, SITE, MENU } from '../data/site';
 import Logo from '../components/Logo.astro';
 
 interface Props {
@@ -24,6 +24,7 @@ const crumbs = trail.length > 0 && {
   itemListElement: [[SITE.name, '/'], ...trail].map(([name, to], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(to!, Astro.site).href })),
 };
 const graph = { '@context': 'https://schema.org', '@graph': [...data, ...(crumbs ? [crumbs] : [])] };
+const live = process.env.VERCEL_ENV === 'production';
 const here = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
 ---
 <!doctype html>
@@ -51,6 +52,7 @@ const here = (href: string) => (path === href ? 'page' : path.startsWith(`${href
     <link rel="alternate" type="application/rss+xml" title="Cute Dragons X news" href="/news.xml" />
     <link rel="preload" href="/fonts/lilita_one.woff2" as="font" type="font/woff2" crossorigin />
     {graph['@graph'].length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}
+    {live && <script is:inline defer src={`${STATS.host}/p.js`} data-website-id={STATS.websiteId} data-domains={new URL(url).hostname} data-do-not-track="true" data-errors="true" />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to the dragons</a>

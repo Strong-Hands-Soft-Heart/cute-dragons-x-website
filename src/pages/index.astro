@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Film from '../components/Film.astro';
-import { SITE, YOURS, FRIENDS, GIANTS, ANIMALS, DRAGONS } from '../data/site';
+import { MAKER, SITE, YOURS, FRIENDS, GIANTS, ANIMALS, DRAGONS } from '../data/site';
 import { picture } from '../data/pictures';
 
 const places = (await getCollection('places', (one) => one.data.star)).sort((a, b) => a.data.order - b.data.order);
@@ -14,12 +14,13 @@ const yours = [...YOURS].sort((a, b) => Number(b.id === 'rosa') - Number(a.id ==
 const ticker = ['Fly', 'Hug', 'Race', 'Roar', 'Dance', 'Build', 'Swim', 'Cook', 'Skate', 'Explore'];
 const url = Astro.site!.href;
 const data = [
-  { '@type': 'WebSite', '@id': `${url}#site`, name: SITE.name, url, inLanguage: 'en' },
+  { '@type': 'WebSite', '@id': `${url}#site`, name: SITE.name, url, inLanguage: 'en', publisher: MAKER },
   {
     '@type': 'VideoGame', '@id': `${url}#game`, name: SITE.name, url, description: SITE.description, image: new URL('/share.jpg', Astro.site).href,
     genre: ['Cozy', 'Adventure', 'Family'], inLanguage: SITE.languages, playMode: ['SinglePlayer', 'CoOp'], isFamilyFriendly: true,
     character: DRAGONS.map((one) => ({ '@type': 'Person', name: one.name, url: new URL(`/dragons/${one.id}`, Astro.site).href })),
-    author: { '@type': 'Organization', name: SITE.maker, url: SITE.makerUrl },
+    author: MAKER,
+    publisher: MAKER,
   },
 ];
 ---

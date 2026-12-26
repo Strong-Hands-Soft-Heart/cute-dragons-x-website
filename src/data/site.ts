@@ -13,6 +13,20 @@ export const SITE = {
   languages: ['en', 'es'],
 };
 
+/** The maker in structured data: the same @id and legal name the SH&SH site and its other games use. */
+export const MAKER = {
+  '@type': 'Organization',
+  '@id': 'https://www.stronghandssoftheart.com/#organization',
+  name: 'Strong Hands, Soft Heart LLC',
+  url: 'https://www.stronghandssoftheart.com',
+};
+
+/** Stats, the Umami that Antonio hosts for all his sites. It counts visits without cookies; on the live site only. */
+export const STATS = {
+  host: 'https://antoniwan-stats.vercel.app',
+  websiteId: '67d6c938-548c-42b8-acf3-b95130a2b17e',
+};
+
 export interface Dragon {
   id: string;
   group: 'you' | 'friend' | 'giant';

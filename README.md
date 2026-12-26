@@ -38,7 +38,7 @@ Each dragon and each place has its own page, title, description, sharing picture
 
 - Few words, easy words. A child who cannot read understands the page.
 - Nothing about price or where to get it until the family says so. No child's name. `tools/check.mjs` stops the build on a price, and on any name in `PRIVATE_NAMES`.
-- No trackers, no cookies, no fonts or scripts from others.
+- No cookies, no fonts from others. The one outside script is Stats (Antonio's Umami, `STATS` in `src/data/site.ts`), on the live site only: it counts visits without cookies and respects Do Not Track. The Grown-ups page says so; change both together.
 - Sound only after a press. Films stop with "Stop moving" and for people who ask their computer for less movement.
 
 ## Whose it is
